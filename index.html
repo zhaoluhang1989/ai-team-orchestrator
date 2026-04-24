@@ -29,19 +29,24 @@
         <h3>项目目标</h3>
         <p id="projectGoalPreview">还没有任务，等待分配。</p>
       </div>
+      <div class="sidebar-card">
+        <h3>在线演示</h3>
+        <p id="pagesHint">推送到 GitHub Pages 后，这里会有公开演示地址。</p>
+      </div>
     </aside>
 
     <main class="main">
       <section class="hero panel">
         <div>
-          <span class="badge">Open Source MVP</span>
+          <span class="badge">Open Source MVP+</span>
           <h2>让一个 AI Leader 指挥完整开发小队</h2>
-          <p>输入目标后，系统会自动拆解任务、分配角色、推进状态，并展示团队执行日志。</p>
+          <p>输入目标后，系统会自动拆解任务、分配角色、推进状态，并展示团队执行日志、看板、交付摘要。</p>
         </div>
         <div class="hero-stats">
           <div><strong id="memberCount">5</strong><span>成员</span></div>
           <div><strong id="taskCount">0</strong><span>任务</span></div>
           <div><strong id="doneCount">0</strong><span>已完成</span></div>
+          <div><strong id="blockedCount">0</strong><span>阻塞</span></div>
         </div>
       </section>
 
@@ -55,6 +60,7 @@
           <div class="task-actions">
             <button id="decomposeBtn" class="primary">拆解并分配</button>
             <button id="demoBtn" class="secondary">加载演示任务</button>
+            <button id="shipBtn" class="secondary">生成交付摘要</button>
           </div>
           <div class="leader-brief" id="leaderBrief">
             团队所有成员都已就绪，等待你给出具体目标。
@@ -84,11 +90,31 @@
         </section>
       </section>
 
+      <section class="summary-grid">
+        <section class="panel board-panel">
+          <div class="panel-header">
+            <h3>任务看板</h3>
+            <span class="muted">按状态分组查看</span>
+          </div>
+          <div id="taskBoard" class="task-board"></div>
+        </section>
+
+        <section class="panel deliverable-panel">
+          <div class="panel-header">
+            <h3>交付摘要</h3>
+            <span class="muted">Leader 汇总输出</span>
+          </div>
+          <div id="deliverySummary" class="delivery-summary">
+            这里会生成当前项目的交付摘要、负责成员和风险提示。
+          </div>
+        </section>
+      </section>
+
       <section class="board-grid">
         <section class="panel members-panel">
           <div class="panel-header">
             <h3>团队成员</h3>
-            <span class="muted">点击状态按钮可推进任务</span>
+            <span class="muted">点击状态按钮可推进任务或制造阻塞</span>
           </div>
           <div id="memberList" class="member-list"></div>
         </section>
