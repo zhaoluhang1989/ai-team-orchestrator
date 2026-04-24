@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Team Orchestrator</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">AT</div>
+        <div>
+          <h1>AI Team Orchestrator</h1>
+          <p>开源多角色协作面板</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active">成员</button>
+        <button class="nav-item">任务</button>
+        <button class="nav-item">消息</button>
+      </nav>
+      <div class="sidebar-card">
+        <h3>当前模式</h3>
+        <p>Leader 调度 Architect / Backend / Frontend / QA</p>
+      </div>
+      <div class="sidebar-card">
+        <h3>项目目标</h3>
+        <p id="projectGoalPreview">还没有任务，等待分配。</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero panel">
+        <div>
+          <span class="badge">Open Source MVP</span>
+          <h2>让一个 AI Leader 指挥完整开发小队</h2>
+          <p>输入目标后，系统会自动拆解任务、分配角色、推进状态，并展示团队执行日志。</p>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="memberCount">5</strong><span>成员</span></div>
+          <div><strong id="taskCount">0</strong><span>任务</span></div>
+          <div><strong id="doneCount">0</strong><span>已完成</span></div>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="panel task-panel">
+          <div class="panel-header">
+            <h3>任务下发</h3>
+            <span class="muted">Leader 输入目标并分配</span>
+          </div>
+          <textarea id="goalInput" placeholder="例如：开发一个支持多模型账号管理、任务看板和审计日志的 SaaS 控制台"></textarea>
+          <div class="task-actions">
+            <button id="decomposeBtn" class="primary">拆解并分配</button>
+            <button id="demoBtn" class="secondary">加载演示任务</button>
+          </div>
+          <div class="leader-brief" id="leaderBrief">
+            团队所有成员都已就绪，等待你给出具体目标。
+          </div>
+        </section>
+
+        <section class="panel detail-panel">
+          <div class="panel-header">
+            <h3>Leader 说明</h3>
+            <span class="muted">职责与调度策略</span>
+          </div>
+          <div class="leader-card">
+            <div class="leader-title-row">
+              <div>
+                <h4>团队负责人 <span class="role-tag leader">Leader</span></h4>
+                <p>负责拆解任务、分配角色、跟进进度、汇总结果</p>
+              </div>
+              <span class="status idle" id="leaderStatus">空闲</span>
+            </div>
+            <ul>
+              <li>把目标拆成可执行子任务</li>
+              <li>将任务分配给架构、后端、前端、测试</li>
+              <li>监控进度并处理阻塞</li>
+              <li>汇总结果，形成最终交付</li>
+            </ul>
+          </div>
+        </section>
+      </section>
+
+      <section class="board-grid">
+        <section class="panel members-panel">
+          <div class="panel-header">
+            <h3>团队成员</h3>
+            <span class="muted">点击状态按钮可推进任务</span>
+          </div>
+          <div id="memberList" class="member-list"></div>
+        </section>
+
+        <section class="panel activity-panel">
+          <div class="panel-header">
+            <h3>团队消息</h3>
+            <span class="muted">最近执行动作</span>
+          </div>
+          <div id="activityLog" class="activity-log"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
